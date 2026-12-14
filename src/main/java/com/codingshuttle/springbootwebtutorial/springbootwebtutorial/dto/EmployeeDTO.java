@@ -43,7 +43,6 @@ public class EmployeeDTO {
     @DecimalMin(value = "100.50")
     private Double salary;
 
-    @PastOrPresent(message = "DateOfJoining field in Employee cannot be in the future")
     private LocalDate dateOfJoining;
 
     @AssertTrue(message = "Employee should be active")
