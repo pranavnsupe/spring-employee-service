@@ -1,20 +1,22 @@
-version 0.2
+version: 0.2
 
 phases:
-    install:
-        runtime-version:
-          java: corretto21
-    build:
-      commands:
-        - echo Build, Testing and packing the application...
-        - mvn package
-    post_build:
-      commands:
-        - echo Build, Testing and packing completed.
+  install:
+    runtime-versions:
+      java: corretto17
+  build:
+    commands:
+      - echo Build, Testing and packaging the application...
+      - mvn clean package
+  post_build:
+    commands:
+      - echo Build, Testing and packaging completed.
+
 artifacts:
   files:
     - target/*.jar
   discard-path: yes
+
 cache:
   paths:
-    - '/root/.m2**/*'
+    - '/root/.m2/**/*'
