@@ -7,13 +7,12 @@ phases:
 
   build:
     commands:
-      - echo "Building Spring Boot application"
       - mvn clean package -DskipTests
-
-  post_build:
-    commands:
-      - echo "Build completed"
+      - echo "Checking generated JAR..."
+      - ls -lah target/
+      - test -f target/springbootwebtutorial-0.0.1-SNAPSHOT.jar
 
 artifacts:
   files:
-    - target/*.jar
+    - target/springbootwebtutorial-0.0.1-SNAPSHOT.jar
+  discard-paths: yes
