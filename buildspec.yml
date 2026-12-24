@@ -7,7 +7,7 @@ phases:
 
   build:
     commands:
-      - mvn clean package -DskipTests
+      - mvn clean package
       - echo "Checking generated JAR..."
       - ls -lah target/
       - test -f target/springbootwebtutorial-0.0.1-SNAPSHOT.jar
