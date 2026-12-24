@@ -5,10 +5,18 @@ phases:
     runtime-versions:
       java: corretto17
 
+  pre_build:
+    commands:
+      - echo Logging in to Docker Hub...
+      - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+      - echo Checking Docker availability...
+      - docker info
+
   build:
     commands:
+      - echo Running tests and building application...
       - mvn clean package
-      - echo "Checking generated JAR..."
+      - echo Checking generated JAR...
       - ls -lah target/
       - test -f target/springbootwebtutorial-0.0.1-SNAPSHOT.jar
 
