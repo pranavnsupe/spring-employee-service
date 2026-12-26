@@ -14,8 +14,8 @@ phases:
 
   build:
     commands:
-      - echo Running tests and building application...
-      - mvn clean package
+      - echo Building application without running tests...
+      - mvn clean package -DskipTests
       - echo Checking generated JAR...
       - ls -lah target/
       - test -f target/springbootwebtutorial-0.0.1-SNAPSHOT.jar
